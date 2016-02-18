@@ -14,3 +14,5 @@ In QtCreator, disable "Shadow Build" in Projects > Build Settings > General.
 Copy all dylibs from the lib folder in your build directory, for instance:
   cd /Users/fmsbw/src/PythonQt3.0/lib
   sudo cp libPythonQt* /usr/local/lib/
+
+If the menu is without the Scripts item, set the Python Script directory in Configure > Environment to the src/Scripts dir of your CsoundQt sources. Close CsoundQt, and hopefully the Python scripts will appear the next time you lauch CsoundQt.
