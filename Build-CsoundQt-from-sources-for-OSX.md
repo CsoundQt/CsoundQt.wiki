@@ -1,0 +1,4 @@
+The paths in qcs-macx.pro are set up for using Csound from the OSX installer.
+
+If you use Csound from the OSX installer, you may have to add a link like this:
+sudo ln libcsnd6.6.0.dylib libcsnd6.dylib
