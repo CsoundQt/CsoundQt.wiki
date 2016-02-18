@@ -10,3 +10,7 @@ PythonQt: Change src>python>python.prf to the version you have, for instance:
   unix:PYTHON_VERSION=2.7
 
 In QtCreator, disable "Shadow Build" in Projects > Build Settings > General.
+
+Copy all dylibs from the lib folder in your build directory, for instance:
+  cd /Users/fmsbw/src/PythonQt3.0/lib
+  sudo cp libPythonQt* /usr/local/lib/
