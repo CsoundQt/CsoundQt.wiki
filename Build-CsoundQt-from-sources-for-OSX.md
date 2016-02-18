@@ -8,3 +8,5 @@ If you use the RTMidi for the OSX system, you might need to change the line in "
 
 PythonQt: Change src>python>python.prf to the version you have, for instance:
   unix:PYTHON_VERSION=2.7
+
+In QtCreator, disable "Shadow Build" in Projects > Build Settings > General.
