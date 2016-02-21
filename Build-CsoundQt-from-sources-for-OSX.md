@@ -1,4 +1,4 @@
--- this is just a temporary place; should be included later into a central place --
+-- this is just a temporary place; should be included later into BUILDING.md --
 
 The paths in qcs-macx.pro are set up for using Csound from the OSX installer.
 
