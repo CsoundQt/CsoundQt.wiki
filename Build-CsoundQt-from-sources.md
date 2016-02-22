@@ -1,0 +1,1 @@
+see https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md
