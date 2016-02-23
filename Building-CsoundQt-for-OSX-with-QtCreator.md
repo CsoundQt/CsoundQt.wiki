@@ -21,9 +21,9 @@ in qcs.pro and build again. You should now get a working version of CsoundQt wit
 
 #### With PythonQt
 *  Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
+*  Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:  
+   `unix:PYTHON_VERSION=2.7`
 *  Build the PythonQt.pro project in QtCreator.
-*  After success, look whether in your CsoundQt project src>python>python.prf matches the Python version on your computer. If not, change it, for instance:
-  `unix:PYTHON_VERSION=2.7`  
 *  Copy all dylibs from the lib folder in your PythonQt build directory to /usr/local/lib, for instance:  
   `cd /Users/fmsbw/src/PythonQt3.0/lib`  
   `sudo cp libPythonQt* /usr/local/lib/`   
