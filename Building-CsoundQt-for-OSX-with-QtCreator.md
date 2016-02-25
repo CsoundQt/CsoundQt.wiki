@@ -25,7 +25,7 @@ in qcs.pro and build again. You should now get a working version of CsoundQt wit
    `unix:PYTHON_VERSION=2.7`
 *  Build the PythonQt.pro project in QtCreator.
 *  Copy all dylibs from the lib folder in your PythonQt build directory to /usr/local/lib, for instance:  
-  `cd /Users/fmsbw/src/PythonQt3.0/lib`  
+  `cd ~/src/PythonQt3.0/lib`  
   `sudo cp libPythonQt* /usr/local/lib/`   
 *  Now uncomment the line  
   `CONFIG+=pythonqt`  
