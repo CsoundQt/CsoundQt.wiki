@@ -22,7 +22,7 @@ Answer "Yes" to "Would you like to create local branch?"
 
 Then enter "develop" as the name of the local branch (or use another name if you feel like) and press "OK".
 
-After that you can change between the brances selecting the one from *Local branches* you want to be in and click *"Checkout"*.
+After that you can change between the branches selecting the one from *Local branches* you want to be in and click *"Checkout"*.
 
 
 
