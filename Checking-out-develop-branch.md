@@ -11,3 +11,21 @@ Then fetch the develop branch (first time you use it):
 To change between the branches use command *git checkout <branchname \>*
 
     $ git checkout develop # or: git checkout master
+
+OR:
+
+**if you use QtCreator**, go to *Tools -> Git -> Local reposityory -> Branches*. (it is wise to do *Git -> Remote repository -> Pull* first and update to the newest state).
+
+Under *Remote branches* you see `develop` among others. Select it and click *"Chechout"*.
+
+Answer "Yes" to "Would you like to create local branch?"
+
+Then enter "develop" as the name of the local branch (or use another name if you feel like) and press "OK".
+
+After that you can change between the brances selecting the one from *Local branches* you want to be in and click *"Checkout"*.
+
+
+
+
+
+
