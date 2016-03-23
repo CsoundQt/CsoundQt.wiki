@@ -20,3 +20,10 @@ Command: C:\Program Files\Git\bin\git.exe
 select  a dirctory in your computer where  the sources get copied to, press Next to start the process.
 NB! CsoundQt repository has two main branches - master (the state of last stable release) and develop, 
 where you find the most recent fixes and enhancments. Since you build yourself, it makes definitely more sense to use the develop branch. This is the default branch in Github, so this gets activated automatically and you don't need to worry about anything else. See more about using the branches: https://github.com/CsoundQt/CsoundQt/wiki/Checking-out-develop-branch
+- _NB! There are many project files (with .pro ending) in CsoundQt source folder. The main project file that you should open is **qcs.pro**. If QtCreator opens automatically something else (like qcs-win32.pro), close it and open qcs.pro._
+
+* Choose "Release" for the project type (the button above "Run" on the left toolbar of QtCreator window)
+* Try to build a basic version - just press "Build". Might be that you need to change something in qcs-win32.pro or add a config.user.pri if some directories for CSound or else are not found.
+* If everything works fine, try build with RTMIDI support
+- dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
+
