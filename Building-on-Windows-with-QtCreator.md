@@ -24,6 +24,9 @@ where you find the most recent fixes and enhancments. Since you build yourself, 
 
 * Choose "Release" for the project type (the button above "Run" on the left toolbar of QtCreator window)
 * Try to build a basic version - just press "Build". Might be that you need to change something in qcs-win32.pro or add a config.user.pri if some directories for CSound or else are not found.
+
 * If everything works fine, try build with RTMIDI support
 - dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
+* uncomment the line  ´CONFIG+=rtmidi´  in qcs.pro and rebuild (Build->Rebuild). You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
+
 
