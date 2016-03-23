@@ -3,7 +3,7 @@ This is draft... - first notes
 Tested on Windows 7 Professional, Qt 5.5.1 with mingw32 (32 bit build)
 
 * install Qt development kit from http://www.qt.io/download-open-source/
-- if you want to build with html5 support, you need to use qt wiht msvs copiler, otherwise mingw32 will do as well. You can choose between either online installer (whre you can choose between components) or offline installer. The latter might be easier since you don't need to choose between the different links. Direct link to latest Qt (Qt 5.6) for 64bit system with MS Visual Studio compiler: 
+> - if you want to build with html5 support, you need to use qt wiht msvs copiler, otherwise mingw32 will do as well. You can choose between either online installer (whre you can choose between components) or offline installer. The latter might be easier since you don't need to choose between the different links. Direct link to latest Qt (Qt 5.6) for 64bit system with MS Visual Studio compiler: 
 http://download.qt.io/official_releases/qt/5.6/5.6.0/qt-opensource-windows-x86-msvc2013_64-5.6.0.exe
 
 * Install git https://git-scm.com/download/win basic info about using git: https://git-scm.com/doc
@@ -28,5 +28,13 @@ where you find the most recent fixes and enhancments. Since you build yourself, 
 * If everything works fine, try build with RTMIDI support
 - dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
 * uncomment the line  ´CONFIG+=rtmidi´  in qcs.pro and rebuild (Build->Rebuild). You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
+
+WITH PYTHONQT
+
+ Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
+Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:
+unix:PYTHON_VERSION=2.7
+Disable shadow build.
+Build the PythonQt.pro project in QtCreator.
 
 
