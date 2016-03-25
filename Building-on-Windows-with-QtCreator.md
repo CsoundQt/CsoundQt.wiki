@@ -43,6 +43,7 @@ Got an error:
 g++ -c -pipe -fno-keep-inline-dllexport /bigobj -O2 -frtti -Wall -Wextra -fexceptions -mthreads -DUNICODE -DPYTHONQT_EXPORTS -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I..\..\PythonQt3.0\src -I. -I..\..\PythonQt3.0\src -I/PC -I/include -I..\..\PythonQt3.0\src -IC:\Qt\5.5\mingw492_32\include -IC:\Qt\5.5\mingw492_32\include\QtWidgets -IC:\Qt\5.5\mingw492_32\include\QtGui -IC:\Qt\5.5\mingw492_32\include\QtANGLE -IC:\Qt\5.5\mingw492_32\include\QtCore -Irelease -IC:\Qt\5.5\mingw492_32\mkspecs\win32-g++  -o release\PythonQtStdDecorators.o ..\..\PythonQt3.0\src\PythonQtStdDecorators.cpp
 g++: error: /bigobj: No such file or directory 
 /bigobj is flag for msvc - try with qt with msvc compiler
+Download and install Microsoft Visual Studio community version https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx
 Ran Qt Maintenance tool Add or Remove components -> QT -> checked msvc2012-32bit (NB! for msvc2013 QtCreator did not find appropriate compiler)
  
 
