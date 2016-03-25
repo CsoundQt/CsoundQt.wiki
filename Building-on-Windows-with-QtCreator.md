@@ -33,8 +33,16 @@ WITH PYTHONQT
 
  Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
 Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:
-unix:PYTHON_VERSION=2.7
-Disable shadow build.
+win32:PYTHON_VERSION=27
+Disable shadow build (Projects->General)
+Choose Release for build type (if you want to build CsoundQt in debug mode for debuggind, use Debug mode also here).
 Build the PythonQt.pro project in QtCreator.
 
+Got an error:
+
+g++ -c -pipe -fno-keep-inline-dllexport /bigobj -O2 -frtti -Wall -Wextra -fexceptions -mthreads -DUNICODE -DPYTHONQT_EXPORTS -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I..\..\PythonQt3.0\src -I. -I..\..\PythonQt3.0\src -I/PC -I/include -I..\..\PythonQt3.0\src -IC:\Qt\5.5\mingw492_32\include -IC:\Qt\5.5\mingw492_32\include\QtWidgets -IC:\Qt\5.5\mingw492_32\include\QtGui -IC:\Qt\5.5\mingw492_32\include\QtANGLE -IC:\Qt\5.5\mingw492_32\include\QtCore -Irelease -IC:\Qt\5.5\mingw492_32\mkspecs\win32-g++  -o release\PythonQtStdDecorators.o ..\..\PythonQt3.0\src\PythonQtStdDecorators.cpp
+g++: error: /bigobj: No such file or directory 
+/bigobj is flag for msvc - try with qt with msvc compiler
+Ran Qt Maintenance tool Add or Remove components -> QT -> checked msvc2012-32bit (NB! for msvc2013 QtCreator did not find appropriate compiler)
+ 
 
