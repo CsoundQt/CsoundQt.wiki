@@ -44,6 +44,9 @@ g++ -c -pipe -fno-keep-inline-dllexport /bigobj -O2 -frtti -Wall -Wextra -fexcep
 g++: error: /bigobj: No such file or directory 
 /bigobj is flag for msvc - try with qt with msvc compiler
 Download and install Microsoft Visual Studio community version https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx
+or Visual Studio Express https://www.microsoft.com/en-us/download/details.aspx?id=34673
+
 Ran Qt Maintenance tool Add or Remove components -> QT -> checked msvc2012-32bit (NB! for msvc2013 QtCreator did not find appropriate compiler)
+
  
 
