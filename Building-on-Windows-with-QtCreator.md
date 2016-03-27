@@ -31,9 +31,18 @@ where you find the most recent fixes and enhancments. Since you build yourself, 
 
 WITH PYTHONQT
 
+See alsos notes from: https://github.com/csound/csound/blob/develop/How_to_Build_Csound_and_CsoundQt_on_Windows.doc
 
-Preparation: download python 27 (versions above 2.7.9 are said not to work, but I don't know...)
+See also:
+https://sourceforge.net/p/pythonqt/discussion/631393/thread/bc622f3c/
+
+Preparation: download python 2.7, version may not be older than 2.7.9:
+ https://www.python.org/ftp/python/2.7.9/python-2.7.9.msi
+
+ 
 From Michaels' document:
+
+Set mingw etc to be in path.
 
 Create a MinGW import library for Python in the Python libs directory by running:
 
