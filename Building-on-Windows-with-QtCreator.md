@@ -83,22 +83,22 @@ From Michael Gogin's documentationhttps://github.com/csound/csound/blob/develop/
 
     - Edit the file _build/python.prf_ in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:
 
-    ´win32:PYTHON_VERSION=27´
+    `win32:PYTHON_VERSION=27`
 
     - If you build wiht mingw32, you need to change one line in src->src.pri:
 comment  line win32:QMAKE_CXXFLAGS += /bigobj -  this is oa MSVC specific option:
 
-    #win32:QMAKE_CXXFLAGS += /bigobj
+    `#win32:QMAKE_CXXFLAGS += /bigobj`
 
 As stated in python.prf:
 >  # Make sure that you set the environment variable PYTHON_LIB to point to the directory where the python libs are located. When using the prebuild Python installer, this will be:   
-># set PYTHON_PATH = c:\Python27
-># set PYTHON_LIB  = c:\Python27\libs
+>    set PYTHON_PATH = c:\Python27
+>    set PYTHON_LIB  = c:\Python27\libs
 >you need to set these environment variable 
 
 or just hardcode in in the _python.prf_ file:
 
-    win32:INCLUDEPATH += C:/Python27/include #<-hardcoded: $$(PYTHON_PATH)/PC $$(PYTHON_PATH)/include
+    win32:INCLUDEPATH += C:/Python27/include 
     win32:LIBS += C:/Python27/libs/python$${PYTHON_VERSION}$${DEBUG_EXT}.lib 
 
 * Ma changes in following files:
@@ -136,7 +136,7 @@ CHANGE: (extention from .lib to .dll)
 
     - change in qcs-win32.pro:
 
-    DEFAULT_PYTHONQT_SRC_DIRS = "C:\Users\Kasutaja\Documents\src\PythonQt3.0"
+    `DEFAULT_PYTHONQT_SRC_DIRS = "C:\Users\Kasutaja\Documents\src\PythonQt3.0"`
 
 Or set this line in file _config.user.pri_ (that you may need to create)
 
@@ -144,7 +144,7 @@ OR copy (and rename) PythonQt3.0 to _c:\PythonQt_
 
 * Uncomment in qcs.pro
 
-   CONFIG+=pythonqt   # To build with PythonQt support
+   `CONFIG+=pythonqt   # To build with PythonQt support`
 
 * and rebuild.
 
