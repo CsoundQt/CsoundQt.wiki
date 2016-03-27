@@ -5,6 +5,7 @@ Tested on Windows 7 Professional, Qt 5.5.1 with mingw32 (32 bit build)
 * install Qt development kit from http://www.qt.io/download-open-source/
 > - if you want to build with html5 support, you need to use qt wiht msvs copiler, otherwise mingw32 will do as well. You can choose between either online installer (whre you can choose between components) or offline installer. The latter might be easier since you don't need to choose between the different links. Direct link to latest Qt (Qt 5.6) for 64bit system with MS Visual Studio compiler: 
 http://download.qt.io/official_releases/qt/5.6/5.6.0/qt-opensource-windows-x86-msvc2013_64-5.6.0.exe
+DON'T USE 5.6, if you want to build with pythonqt support.
 
 * Install git https://git-scm.com/download/win basic info about using git: https://git-scm.com/doc
 
@@ -112,3 +113,12 @@ Choose Release for build type (if you want to build CsoundQt in debug mode for d
 Build the PythonQt.pro project in QtCreator.
 
 NEXT: how to configure CsoundQt to find it. Copy to c:\CsoundQt?
+- changed in qcs-win32.pro:
+    DEFAULT_PYTHONQT_SRC_DIRS = "C:\Users\Kasutaja\Documents\src\PythonQt3.0"
+OR copy (and rename) PythonQt3.0 to c:\PythonQt
+Uncomment
+ CONFIG+=pythonqt   # To build with PythonQt support
+and rebuild.
+
+Built OK, crash... PythonQt dll-s not found? Copy to CsQt binary folder? or how to make them findable?
+
