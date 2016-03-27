@@ -31,12 +31,46 @@ where you find the most recent fixes and enhancments. Since you build yourself, 
 
 WITH PYTHONQT
 
+
+Preparation: download python 27 (versions above 2.7.9 are said not to work, but I don't know...)
+From Michaels' document:
+
+Create a MinGW import library for Python in the Python libs directory by running:
+
+    gendef c:/Windows/system32/python27.dll
+    dlltool --input-def python27.def --dllname python27 --output-lib libpython27.a
+Please note, this must be done every time the version of Python or the version of the MinGW compiler changes.
+
+
  Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
+
+
 Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:
 win32:PYTHON_VERSION=27
 Disable shadow build (Projects->General)
 Choose Release for build type (if you want to build CsoundQt in debug mode for debuggind, use Debug mode also here).
 Build the PythonQt.pro project in QtCreator.
+
+If you build wiht mingw32, you need to change one line in src->src.pri:
+comment  line win32:QMAKE_CXXFLAGS += /bigobj -  this is oa MSVC specific option:
+    #win32:QMAKE_CXXFLAGS += /bigobj
+
+As stated in python.prf:
+  # Make sure that you set the environment variable PYTHON_LIB to point to
+  # the directory where the python libs are located.
+  #
+  # When using the prebuild Python installer, this will be:
+  # set PYTHON_PATH = c:\Python27
+  # set PYTHON_LIB  = c:\Python27\libs
+
+or just hardcode in in the python.prf file:
+    win32:INCLUDEPATH += C:/Python27/include #<-hardcoded: $$(PYTHON_PATH)/PC $$(PYTHON_PATH)/include
+    win32:LIBS += C:/Python27/libs/python$${PYTHON_VERSION}$${DEBUG_EXT}.lib 
+
+Create a MinGW import library for Python in the Python libs directory by running:
+
+gendef c:/Windows/system32/python27.dll
+dlltool --input-def python27.def --dllname python27 --output-lib libpython27.a
 
 Got an error:
 
