@@ -120,5 +120,6 @@ Uncomment
  CONFIG+=pythonqt   # To build with PythonQt support
 and rebuild.
 
-Built OK, crash... PythonQt dll-s not found? Copy to CsQt binary folder? or how to make them findable?
+Copy PythonQt.dll and PythonQt_QtAll.dll to the bin foldrer where CsoundQt-d-py-cs6 was built. 
 
+Or there is a way how to make dll-s system wide findable?
