@@ -93,8 +93,10 @@ comment  line win32:QMAKE_CXXFLAGS += /bigobj -  this is oa MSVC specific option
 As stated in python.prf:
 >  # Make sure that you set the environment variable PYTHON_LIB to point to the directory where the python libs are located. When using the prebuild Python installer, this will be:   
 >    set PYTHON_PATH = c:\Python27
+>
 >    set PYTHON_LIB  = c:\Python27\libs
->you need to set these environment variable 
+>
+>you need to set these environment variables 
 
 or just hardcode in in the _python.prf_ file:
 
@@ -115,6 +117,7 @@ OR hardcode python path:
     win32::LIBS += $$PWD/../lib/libPythonQt$${DEBUG_EXT}.a
 
 CHANGE (extention from .lib to .dll):
+
     win32::LIBS += $$PWD/../lib/PythonQt$${DEBUG_EXT}.dll #was: .lib
 
 4) PythonQt_QtAll.prf:
