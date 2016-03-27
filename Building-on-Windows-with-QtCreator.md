@@ -31,16 +31,18 @@ where you find the most recent fixes and enhancments. Since you build yourself, 
 
 WITH PYTHONQT
 
-See alsos notes from: https://github.com/csound/csound/blob/develop/How_to_Build_Csound_and_CsoundQt_on_Windows.doc
+Building PythonQt is difficult. You need to maka many "hacks" to get it build. Some good instructions are here:
 
 See also:
 https://sourceforge.net/p/pythonqt/discussion/631393/thread/bc622f3c/
+In short:
 
-Preparation: download python 2.7, version may not be older than 2.7.9:
+- download python 2.7, NB! version may not be older than 2.7.9:
  https://www.python.org/ftp/python/2.7.9/python-2.7.9.msi
 
- 
-From Michaels' document:
+- PROBABLY NOT NECESSARY, as libpython.a is in C:\Python27\libs 
+
+From Michaels' document: https://github.com/csound/csound/blob/develop/How_to_Build_Csound_and_CsoundQt_on_Windows.doc
 
 Set mingw etc to be in path.
 
@@ -50,15 +52,12 @@ Create a MinGW import library for Python in the Python libs directory by running
     dlltool --input-def python27.def --dllname python27 --output-lib libpython27.a
 Please note, this must be done every time the version of Python or the version of the MinGW compiler changes.
 
+- Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
 
- Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
-
+- Make following changes in various source files:
 
 Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:
 win32:PYTHON_VERSION=27
-Disable shadow build (Projects->General)
-Choose Release for build type (if you want to build CsoundQt in debug mode for debuggind, use Debug mode also here).
-Build the PythonQt.pro project in QtCreator.
 
 If you build wiht mingw32, you need to change one line in src->src.pri:
 comment  line win32:QMAKE_CXXFLAGS += /bigobj -  this is oa MSVC specific option:
@@ -76,20 +75,40 @@ or just hardcode in in the python.prf file:
     win32:INCLUDEPATH += C:/Python27/include #<-hardcoded: $$(PYTHON_PATH)/PC $$(PYTHON_PATH)/include
     win32:LIBS += C:/Python27/libs/python$${PYTHON_VERSION}$${DEBUG_EXT}.lib 
 
-Create a MinGW import library for Python in the Python libs directory by running:
++ Add to PATH
+C:\Qt\5.5\mingw492_32\bin;C:\Qt\Tools\mingw492_32\bin
 
-gendef c:/Windows/system32/python27.dll
-dlltool --input-def python27.def --dllname python27 --output-lib libpython27.a
+Add environment variables and reboot:
+PYTHON_PATH = c:\Python27
+PYTHON_LIB = c:\Python27\libs
 
-Got an error:
+Change files:
+1) common.prf:
+CONFIG += release
 
-g++ -c -pipe -fno-keep-inline-dllexport /bigobj -O2 -frtti -Wall -Wextra -fexceptions -mthreads -DUNICODE -DPYTHONQT_EXPORTS -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB -I..\..\PythonQt3.0\src -I. -I..\..\PythonQt3.0\src -I/PC -I/include -I..\..\PythonQt3.0\src -IC:\Qt\5.5\mingw492_32\include -IC:\Qt\5.5\mingw492_32\include\QtWidgets -IC:\Qt\5.5\mingw492_32\include\QtGui -IC:\Qt\5.5\mingw492_32\include\QtANGLE -IC:\Qt\5.5\mingw492_32\include\QtCore -Irelease -IC:\Qt\5.5\mingw492_32\mkspecs\win32-g++  -o release\PythonQtStdDecorators.o ..\..\PythonQt3.0\src\PythonQtStdDecorators.cpp
-g++: error: /bigobj: No such file or directory 
-/bigobj is flag for msvc - try with qt with msvc compiler
-Download and install Microsoft Visual Studio community version https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx
-or Visual Studio Express https://www.microsoft.com/en-us/download/details.aspx?id=34673
+2) python.prf:
+win32:PYTHON_VERSION=27
+unix:PYTHON_VERSION=2.7
 
-Ran Qt Maintenance tool Add or Remove components -> QT -> checked msvc2012-32bit (NB! for msvc2013 QtCreator did not find appropriate compiler)
+win32:LIBS +=$$(PYTHON_LIB)/libpython$${PYTHON_VERSION}$${DEBUG_EXT}.a
 
- 
+3) PythonQt.prf:
+win32::LIBS += $$PWD/../lib/libPythonQt$${DEBUG_EXT}.a
+CHANGE (extention from .lib to .dll):
+win32::LIBS += $$PWD/../lib/PythonQt$${DEBUG_EXT}.dll #was: .lib
 
+4) PythonQt_QtAll.prf:
+win32::LIBS += $$PWD/../lib/libPythonQt_QtAll$${DEBUG_EXT}.a
+CHANGE: (extention from .lib to .dll)
+win32::LIBS += $$PWD/../lib/PythonQt_QtAll$${DEBUG_EXT}.dll #was: .lib
+
+
+5) src.pri:
+Comment out
+win32:QMAKE_CXXFLAGS += /bigobj
+
+Disable shadow build (Projects->General)
+Choose Release for build type (if you want to build CsoundQt in debug mode for debuggind, use Debug mode also here).
+Build the PythonQt.pro project in QtCreator.
+
+NEXT: how to configure CsoundQt to find it. Copy to c:\CsoundQt?
