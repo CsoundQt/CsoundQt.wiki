@@ -46,102 +46,110 @@ _NB! There are many project files (with .pro ending) in CsoundQt source folder. 
 
 ## Building with RTMIDI
 
-* If everything works fine, try build with RTMIDI support
-- dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
-* uncomment the line  ´CONFIG+=rtmidi´  in qcs.pro and rebuild (Build->Rebuild). You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
+* It is recommended to build CsoundQt with RTMIDI support - it enables to use CsoundQt internal MIDI module that is more stable, forwards MIDI to Csound and takes care of Midi Learn and associating widgets with MIDI controllers
 
-WITH PYTHONQT
+*dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
 
-Building PythonQt is difficult. You need to maka many "hacks" to get it build. Some good instructions are here:
+* uncomment the line  ´CONFIG+=rtmidi´  in _qcs.pro_ and rebuild (Build->Rebuild). You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
 
-See also:
+##Building with PytohnQt
+
+First you need to build PythonQt. Unfortunately this is troublesome on Windows. You need to make many "hacks" to get it build. Some good instructions are here:
 https://sourceforge.net/p/pythonqt/discussion/631393/thread/bc622f3c/
+
 In short:
 
-- download python 2.7, NB! version may not be older than 2.7.9:
- https://www.python.org/ftp/python/2.7.9/python-2.7.9.msi
+* download Python version 2.7.9  https://www.python.org/ftp/python/2.7.9/python-2.7.9.msi
+_NB! versions above 2.7.9 (Like 2.7.10, 2.7.11) don't work_
 
-- PROBABLY NOT NECESSARY, as libpython.a is in C:\Python27\libs 
+*  Add to PATH in System Enivronment variables
 
-From Michaels' document: https://github.com/csound/csound/blob/develop/How_to_Build_Csound_and_CsoundQt_on_Windows.doc
+    C:\Qt\5.5\mingw492_32\bin;C:\Qt\Tools\mingw492_32\bin
 
-Set mingw etc to be in path.
 
-Create a MinGW import library for Python in the Python libs directory by running:
+> * PROBABLY NOT NECESSARY, as libpython.a is in C:\Python27\libs 
+From Michael Gogin's documentationhttps://github.com/csound/csound/blob/develop/How_to_Build_Csound_and_CsoundQt_on_Windows.doc
+> Create a MinGW import library for Python in the Python libs directory by running:
+>    
+>    ´gendef c:/Windows/system32/python27.dll´
+>
+>    ´dlltool --input-def python27.def --dllname python27 --output-lib libpython27.a´
+>
+>Please note, this must be done every time the version of Python or the version of the MinGW compiler changes.
 
-    gendef c:/Windows/system32/python27.dll
-    dlltool --input-def python27.def --dllname python27 --output-lib libpython27.a
-Please note, this must be done every time the version of Python or the version of the MinGW compiler changes.
+* Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
 
-- Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
+* Make following changes in various source files:
 
-- Make following changes in various source files:
+    - Edit the file _build/python.prf_ in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:
 
-Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:
-win32:PYTHON_VERSION=27
+    ´win32:PYTHON_VERSION=27´
 
-If you build wiht mingw32, you need to change one line in src->src.pri:
+    - If you build wiht mingw32, you need to change one line in src->src.pri:
 comment  line win32:QMAKE_CXXFLAGS += /bigobj -  this is oa MSVC specific option:
+
     #win32:QMAKE_CXXFLAGS += /bigobj
 
 As stated in python.prf:
-  # Make sure that you set the environment variable PYTHON_LIB to point to
-  # the directory where the python libs are located.
-  #
-  # When using the prebuild Python installer, this will be:
-  # set PYTHON_PATH = c:\Python27
-  # set PYTHON_LIB  = c:\Python27\libs
+>  # Make sure that you set the environment variable PYTHON_LIB to point to the directory where the python libs are located. When using the prebuild Python installer, this will be:   
+># set PYTHON_PATH = c:\Python27
+># set PYTHON_LIB  = c:\Python27\libs
+>you need to set these environment variable 
 
-or just hardcode in in the python.prf file:
+or just hardcode in in the _python.prf_ file:
+
     win32:INCLUDEPATH += C:/Python27/include #<-hardcoded: $$(PYTHON_PATH)/PC $$(PYTHON_PATH)/include
     win32:LIBS += C:/Python27/libs/python$${PYTHON_VERSION}$${DEBUG_EXT}.lib 
 
-+ Add to PATH
-C:\Qt\5.5\mingw492_32\bin;C:\Qt\Tools\mingw492_32\bin
+* Ma changes in following files:
+1) python.prf:
 
-Add environment variables and reboot:
-PYTHON_PATH = c:\Python27
-PYTHON_LIB = c:\Python27\libs
+    win32:LIBS +=$$(PYTHON_LIB)/libpython$${PYTHON_VERSION}$${DEBUG_EXT}.a
 
-Change files:
-1) common.prf:
-CONFIG += release
+OR hardcode python path:
 
-2) python.prf:
-win32:PYTHON_VERSION=27
-unix:PYTHON_VERSION=2.7
+    win32:LIBS += C:/Python27/libs/libpython$${PYTHON_VERSION}$${DEBUG_EXT}.a
 
-win32:LIBS +=$$(PYTHON_LIB)/libpython$${PYTHON_VERSION}$${DEBUG_EXT}.a
+2) PythonQt.prf:
 
-3) PythonQt.prf:
-win32::LIBS += $$PWD/../lib/libPythonQt$${DEBUG_EXT}.a
+    win32::LIBS += $$PWD/../lib/libPythonQt$${DEBUG_EXT}.a
+
 CHANGE (extention from .lib to .dll):
-win32::LIBS += $$PWD/../lib/PythonQt$${DEBUG_EXT}.dll #was: .lib
+    win32::LIBS += $$PWD/../lib/PythonQt$${DEBUG_EXT}.dll #was: .lib
 
 4) PythonQt_QtAll.prf:
-win32::LIBS += $$PWD/../lib/libPythonQt_QtAll$${DEBUG_EXT}.a
+
+    win32::LIBS += $$PWD/../lib/libPythonQt_QtAll$${DEBUG_EXT}.a
+
 CHANGE: (extention from .lib to .dll)
-win32::LIBS += $$PWD/../lib/PythonQt_QtAll$${DEBUG_EXT}.dll #was: .lib
+
+    win32::LIBS += $$PWD/../lib/PythonQt_QtAll$${DEBUG_EXT}.dll #was: .lib
 
 
-5) src.pri:
-Comment out
-win32:QMAKE_CXXFLAGS += /bigobj
+* Disable shadow build in QtCreator **Projects->General**
 
-Disable shadow build (Projects->General)
-Choose Release for build type (if you want to build CsoundQt in debug mode for debuggind, use Debug mode also here).
-Build the PythonQt.pro project in QtCreator.
+* Choose Release for build type (if you want to build CsoundQt in debug mode for debugging, use Debug mode also here).
 
-NEXT: how to configure CsoundQt to find it. Copy to c:\CsoundQt?
-- changed in qcs-win32.pro:
+* Build the PythonQt.pro project in QtCreator.
+
+* If it succeeds, configure CsoundQt to find PythonQT.
+
+    - change in qcs-win32.pro:
+
     DEFAULT_PYTHONQT_SRC_DIRS = "C:\Users\Kasutaja\Documents\src\PythonQt3.0"
-OR copy (and rename) PythonQt3.0 to c:\PythonQt
-Uncomment
- CONFIG+=pythonqt   # To build with PythonQt support
-and rebuild.
 
-Copy PythonQt.dll and PythonQt_QtAll.dll to the bin foldrer where CsoundQt-d-py-cs6 was built. 
+Or set this line in file _config.user.pri_ (that you may need to create)
 
-Or there is a way how to make dll-s system wide findable?
+OR copy (and rename) PythonQt3.0 to _c:\PythonQt_
 
-Add Scripts folder in Configure->Environment->Python script dir to src/Scripts in you CsoundQt source dir.
+* Uncomment in qcs.pro
+
+   CONFIG+=pythonqt   # To build with PythonQt support
+
+* and rebuild.
+
+* Copy _PythonQt.dll_ and _PythonQt_QtAll.dll_ from folder _PythonQt3.0/lib_ the bin foldrer where your CsoundQT executable (CsoundQt-d-py-cs6) is built. 
+
+* Run CsoundQt and see if python console is there.
+
+* Add _Scripts_ folder in **Configure->Environment->Python script dir** to _src/Scripts_ in you CsoundQt source dir.
