@@ -123,3 +123,5 @@ and rebuild.
 Copy PythonQt.dll and PythonQt_QtAll.dll to the bin foldrer where CsoundQt-d-py-cs6 was built. 
 
 Or there is a way how to make dll-s system wide findable?
+
+Add Scripts folder in Configure->Environment->Python script dir to src/Scripts in you CsoundQt source dir.
