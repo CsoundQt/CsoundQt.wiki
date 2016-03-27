@@ -1,30 +1,50 @@
-This is draft... - first notes
+Tested on Windows 7 Professional, Qt 5.5.1 with mingw32, Csound 6.06-32bit
 
-Tested on Windows 7 Professional, Qt 5.5.1 with mingw32 (32 bit build)
+##Preparation
 
-* install Qt development kit from http://www.qt.io/download-open-source/
-> - if you want to build with html5 support, you need to use qt wiht msvs copiler, otherwise mingw32 will do as well. You can choose between either online installer (whre you can choose between components) or offline installer. The latter might be easier since you don't need to choose between the different links. Direct link to latest Qt (Qt 5.6) for 64bit system with MS Visual Studio compiler: 
-http://download.qt.io/official_releases/qt/5.6/5.6.0/qt-opensource-windows-x86-msvc2013_64-5.6.0.exe
-DON'T USE 5.6, if you want to build with pythonqt support.
+* install **Qt development kit** from http://www.qt.io/download-open-source/
 
-* Install git https://git-scm.com/download/win basic info about using git: https://git-scm.com/doc
+_NB! Currently the newest version, Qt 5.6 breaks building PythonQt. If you want to use that, it is advised to use version 5.5.1. The installers are found here: http://download.qt.io/official_releases/qt/5.5/5.5.1/_ 
 
-* Open QtCreator and configure git: Tools->Options-> Version Control -> Git. 
-- Depending how you installed git, you might need to enter the path of git, for example
-Prepend to PATH: C:\Program Files\Git\bin
-- Enter the command for finding git.exe in "Reopsotory Browser" box, for example 
-Command: C:\Program Files\Git\bin\git.exe
+_NB! If you want to build with html5 support, you need to use qt wiht Microsoft Visual Studio Copiler (msvc), otherwise mingw32 will do as well. In the first case install allso MSVS community version, Qt supports 2012 and 2013 builds: https://www.visualstudio.com/  
+Here the Qt version with mingw was used._ 
 
-* Clone and open CsoundQt from Github:
-- Create new project
-- Select "Import Project" -> Git Clone. Enter Repository https://github.com/CsoundQt/CsoundQt.git ,  
-select  a dirctory in your computer where  the sources get copied to, press Next to start the process.
-NB! CsoundQt repository has two main branches - master (the state of last stable release) and develop, 
-where you find the most recent fixes and enhancments. Since you build yourself, it makes definitely more sense to use the develop branch. This is the default branch in Github, so this gets activated automatically and you don't need to worry about anything else. See more about using the branches: https://github.com/CsoundQt/CsoundQt/wiki/Checking-out-develop-branch
-- _NB! There are many project files (with .pro ending) in CsoundQt source folder. The main project file that you should open is **qcs.pro**. If QtCreator opens automatically something else (like qcs-win32.pro), close it and open qcs.pro._
+* Install **git** https://git-scm.com/download/win Basic info about using git: https://git-scm.com/doc
+
+* Open QtCreator and **configure git**: Tools->Options-> Version Control -> Git.  
+    - Depending how you installed git, you might need to enter the path of git, for example
+    
+    _Prepend to PATH: C:\Program Files\Git\bin_
+
+    - Enter the command for finding git.exe in "Reopsotory Browser" box, for example 
+
+    _Command: C:\Program Files\Git\bin\git.exe_
+
+* **Clone CsoundQt** from Github:
+
+    - Click on **New project**
+
+    - Select **Import Project -> Git Clone**. Enter Repository https://github.com/CsoundQt/CsoundQt.git ,  
+select  a dirctory in your computer where  the sources get copied to, press **Next** to start the process.
+
+_NB! CsoundQt repository has two main branches - master (the state of last stable release) and develop, 
+where you find the most recent fixes and enhancments. Since you build yourself, it makes definitely more sense to use the develop branch. This is the default branch in Github, so this gets activated automatically and you don't need to worry about anything else. See more about using the branches: https://github.com/CsoundQt/CsoundQt/wiki/Checking-out-develop-branch_
+
+##Building basic version
+
+* Open the **CsoundQt project** (file _qcs.pro_ in root folder of sources)
+
+_NB! There are many project files (with .pro ending) in CsoundQt source folder. The main project file that you should open is **qcs.pro**. If QtCreator opens automatically something else (like qcs-win32.pro) while importing the git repository, close it and open qcs.pro._
 
 * Choose "Release" for the project type (the button above "Run" on the left toolbar of QtCreator window)
-* Try to build a basic version - just press "Build". Might be that you need to change something in qcs-win32.pro or add a config.user.pri if some directories for CSound or else are not found.
+
+* If you have multicore processor (like most computers nowadays do), it fastenes the building process considerably if you set _make_ to use multiple cores: click on **Projects-> Build steps-> Details**, add _-j8_ (or how many CPU threads you want to use) to box **Make arguments**.
+
+* For basic version just press **Build**. Might be that you need to change something in file _qcs-win32.pro_ or add file _config.user.pri_ setting custom directories of Csound or other components are not found. See qcs.pro for details. If Csound is installed in usual way, it should work out of the box.
+
+* If build ends without errors, press **Run** to start your CsoundQt.
+
+## Building with RTMIDI
 
 * If everything works fine, try build with RTMIDI support
 - dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
