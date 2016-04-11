@@ -1,6 +1,6 @@
 _The main building instructions are in https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md, which should be up to date. Here we offer a step-by-step instruction for the OSX build as of february 2016 (OSX 10.10, Qt 5.5)._
 
-We describe here building with QtCreator, which is most easy. You can also use the commandline tools (see the nightly_build.py script as an example).
+We describe here building with QtCreator, which is most easy. You can also use the commandline tools (see *build-deploy-csoundqt-osx.sh* script in *bin* directory of the source as an example).
 
 #### Basic Version
 *   Download and install the latest QtCreator from http://www.qt.io/download.
