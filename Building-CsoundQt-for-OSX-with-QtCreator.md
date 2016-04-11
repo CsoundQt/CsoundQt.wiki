@@ -17,8 +17,6 @@ _NB! The suggested version is 5.4.2 (5.5 has bug for resizing floating docks and
 
 #### With RtMidi
 *   Download the latest version of RtMidi at http://www.music.mcgill.ca/~gary/rtmidi in the same folder as your CsoundQt sources folder is.
-*   According to your version of RtMidi you might need to change the relevant line in "config.pri" , for instance:  
-  `DEFAULT_RTMIDI_DIRNAME="rtmidi-2.1.1"`
 *   Now uncomment the line  
   `CONFIG+=rtmidi`  
 in qcs.pro and build again. You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
