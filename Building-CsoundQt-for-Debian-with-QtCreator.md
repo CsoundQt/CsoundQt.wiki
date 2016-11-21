@@ -10,7 +10,7 @@ We describe here building with QtCreator, which is most easy. You can also use t
 *   If the Project is displayed as a .haiku-project, close the project and choose among the list of files displayed at the "open project" -dialog the .qcs.project file to open.
 *   Select Build > Build Project. You should now build a basic version of CsoundQt which can be executed after building. If you should experience error-messages about missing components of the system do not despair but install them and relaunch your Qt-creator-Project again to build CsoundQt.
 
-Example:  
+**Example:**  
 1st error message: "cannot find -lGL"
 
 solution: sudo apt-get install mesa-common-dev
