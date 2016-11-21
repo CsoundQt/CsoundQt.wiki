@@ -2,14 +2,13 @@ Die Hauptsächlichen Build-Anleitungen sind hier zu finden: [https://github.com/
 
 Wir beschreiben hier den Build mithilfe von QtCreator, was vielleicht am einfachsten ist. Man kann aber auch Komandozeilen-Werzeuge dafür verwenden (vergleiche zum Beipiel nightly_build.py script).
 
-## Basis-Version
-Csound muss schon installiert sein. Ich verwende einen Csound-build der folgendermaßen erzeugt wurde: [https://github.com/csound/csound/blob/develop/BUILD.md](https://github.com/csound/csound/blob/develop/BUILD.md).
-Lade den neuesten QtCreator von [http://www.qt.io/download](http://www.qt.io/download) herunter und installiere ihn. Wähle unter „Eigenschaften“ (Rechtsklick auf die entpackte Datei) "Programm", um es starten zu können.
-Wähle im QtCreator Neues Projekt > Projekt importieren > Git Clone. Füge https://github.com/CsoundQt/CsoundQt.git als Repository ein. Gehe auf „weiter“ und lade die CsoundQt-sources von git herunter.
-
-Wenn das Herunterladen beendet ist, deaktiviere im QtCreator "Shadow Build" unter Projekte > Build Einstellungen > Allgemein. Wähle "Release" statt "Debug" es sei denn, Du möchtest CsoundQt weiterentwickeln. Passe ggf. die Einstellungschritte/Variablen Deiner Umgebung an.
-Wird das Projekt als .haiku-Projektdatei angezeigt, so schließe das Projekt und wähle aus der Liste der Dateien, die Dir unter „Projekt öffnen“ angezeigt werden, die qcs.pro-Datei aus.
-Wähle Erstellen > Projekt „qcs“ erstellen. Es sollte nun eine Basis-Version von CsoundQt erstellt werden, die nach der Erstellung gestartet werden kann. Sollten sich unter „Build-Probleme“ Fehlermeldungen einstellen, die darauf hindeuten, dass bestimmte Systemkomponenten fehlen, so verzweifele nicht, sondern installiere diese und rufe Dein Qt-Creator-Projekt danach erneut auf, um CsoundQt zu erstellen. 
+### Basis-Version
+* Csound muss schon installiert sein. Ich verwende einen Csound-build der folgendermaßen erzeugt wurde: [https://github.com/csound/csound/blob/develop/BUILD.md](https://github.com/csound/csound/blob/develop/BUILD.md).
+* Lade den neuesten QtCreator von [http://www.qt.io/download](http://www.qt.io/download) herunter und installiere ihn. Wähle unter „Eigenschaften“ (Rechtsklick auf die entpackte Datei) "Programm", um es starten zu können.
+* Wähle im QtCreator Neues Projekt > Projekt importieren > Git Clone. Füge https://github.com/CsoundQt/CsoundQt.git als Repository ein. Gehe auf „weiter“ und lade die CsoundQt-sources von git herunter.
+* Wenn das Herunterladen beendet ist, deaktiviere im QtCreator "Shadow Build" unter Projekte > Build Einstellungen > Allgemein. Wähle "Release" statt "Debug" es sei denn, Du möchtest CsoundQt weiterentwickeln. Passe ggf. die Einstellungschritte/Variablen Deiner Umgebung an.
+* Wird das Projekt als .haiku-Projektdatei angezeigt, so schließe das Projekt und wähle aus der Liste der Dateien, die Dir unter „Projekt öffnen“ angezeigt werden, die qcs.pro-Datei aus.
+* Wähle Erstellen > Projekt „qcs“ erstellen. Es sollte nun eine Basis-Version von CsoundQt erstellt werden, die nach der Erstellung gestartet werden kann. Sollten sich unter „Build-Probleme“ Fehlermeldungen einstellen, die darauf hindeuten, dass bestimmte Systemkomponenten fehlen, so verzweifele nicht, sondern installiere diese und rufe Dein Qt-Creator-Projekt danach erneut auf, um CsoundQt zu erstellen. 
 
 ### Beispiel: 
 1. Fehlermeldung: "cannot find -lGL"
@@ -36,12 +35,12 @@ Ist CsoundQt nun lauffähig, so führe noch einen letzten Schritt aus, die absch
 `    sudo make install`
  aus. Fertig!
 
-## Mit RtMidi
+### Mit RtMidi
 Lade die neueste Version von RtMidi von [http://www.music.mcgill.ca/~gary/rtmidi](http://www.music.mcgill.ca/~gary/rtmidi) herunter und plaziere sie im gleichen Ordner in dem Dein CsoundQt Quellcode-Ordner ist.
 Entsprechend Deiner Version von RtMidi müsstest Du Deine Versionsnummer in die entsprechende Zeile in der Datei "config.pri" einfügen, zum Beispiel: DEFAULT_RTMIDI_DIRNAME="rtmidi-2.1.1"
 Nun entkommentiere die Zeile  CONFIG+=rtmidi in der qcs.pro-Datei und erstelle CsoundQt erneut. Du solltest nun eine lauffähige Version von CsoundQt mit RtMidi Unterstützung erhalten (um es zu überprüfen, gehe in CsoundQt auf Konfigurieren > Realtime MIDI, und schaue, ob Du eines Deiner angeschlossenen Input-Geräte auswählen kannst).
 
-## Mit PythonQt
+### Mit PythonQt
 Lade die neueste Version von PythonQt von [https://sourceforge.net/projects/pythonqt/files/pythonqt](https://sourceforge.net/projects/pythonqt/files/pythonqt) herunter und entpacke sie in den selben Ordner, in dem schon  Dein CsoundQt und RtMidi Quellcode-Ordner liegen.
 Editiere die Datei build/python.prf im PythonQt Quell- Verzeichnis (im QtCreator Projektebaum src->python->python.prf). Ändere es auf die Python-Version, die Du hast, zum Beispiel: unix:PYTHON_VERSION=2.7
 Deaktiviere erneut „Shadow Build“ und passe ggf. die Einstellungschritte/Variablen Deiner Umgebung an.
