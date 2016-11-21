@@ -3,11 +3,35 @@ _The main building instructions are in https://github.com/CsoundQt/CsoundQt/blob
 We describe here building with QtCreator, which is most easy. You can also use the commandline tools (see the nightly_build.py script as an example).
 
 #### Basic Version
-*   Download and install the latest QtCreator from http://www.qt.io/download.
-*   In QtCreator, choose New Project > Import Project > Git Clone. Insert https://github.com/CsoundQt/CsoundQt.git as Repository.
 *   Csound must be installed. I use a Csound build according to https://github.com/csound/csound/blob/develop/BUILD.md.
+*   Download and install the latest QtCreator from http://www.qt.io/download. Choose properties by rt-clicking on the file and choose "executable".
+*   In QtCreator, choose New Project > Import Project > Git Clone. Insert https://github.com/CsoundQt/CsoundQt.git as Repository.
 *   In QtCreator, disable "Shadow Build" in Projects > Build Settings > General and set up the settings to your environment. Choose "Release" instead of "Debug" unless you want to develop CsoundQt.
-*   Select Build > Build Project. You should now build a basic version of CsoundQt which can be executed after building.
+*   If the Project is displayed as a .haiku-project, close the project and choose among the list of files displayed at the "open project" -dialog the .qcs.project file to open.
+*   Select Build > Build Project. You should now build a basic version of CsoundQt which can be executed after building. If you should experience error-messages about missing components of the system do not despair but install them and relaunch your Qt-creator-Project again to build CsoundQt.
+
+Example:  
+1st error message: "cannot find -lGL"
+
+solution: sudo apt-get install mesa-common-dev
+
+2nd error message: "libGL.so not found" 
+
+solution: I found following files in a directory named "mesa" at my computer:  
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  
+
+I installed "libGL.so" into the same directory. Now its content is listed like this:  
+
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so  
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  
+
+
+Building of  CsoundQt  is finished if you see a green bar.
+If CsoundQt now executes, make a last step, the final Installation into your system: Cd in Terminal to the „bin“ folder, in which CsoundQt has been built. There should be a makefile-document in this folder.  Type in Terminal the command `sudo make install` and hit "Return". Done!
+
+
 
 #### With RtMidi
 *   Download the latest version of RtMidi at http://www.music.mcgill.ca/~gary/rtmidi in the same folder as your CsoundQt sources folder is.
