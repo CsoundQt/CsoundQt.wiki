@@ -1,4 +1,4 @@
-Die Hauptsächlichen Build-Anleitungen sind hier zu finden: [https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md](https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md), sie sollten aktuell sein. Hier ist eine Schritt-für-Schritt Anleitung für einen Debian-build von November 2016 (Debian 8.1, Qt 5.5).
+Die Hauptsächlichen Build-Anleitungen sind hier zu finden: [https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md](https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md), sie sollten aktuell sein. Hier ist eine Schritt-für-Schritt Anleitung für einen Debian-build von Februar 2016 (Debian 8.1, Qt 5.5).
 
 Wir beschreiben hier den Build mithilfe von QtCreator, was vielleicht am einfachsten ist. Man kann aber auch Komandozeilen-Werzeuge dafür verwenden (vergleiche zum Beipiel nightly_build.py script).
 
@@ -11,22 +11,26 @@ Wir beschreiben hier den Build mithilfe von QtCreator, was vielleicht am einfach
 * Wähle Erstellen > Projekt „qcs“ erstellen. Es sollte nun eine Basis-Version von CsoundQt erstellt werden, die nach der Erstellung gestartet werden kann. Sollten sich unter „Build-Probleme“ Fehlermeldungen einstellen, die darauf hindeuten, dass bestimmte Systemkomponenten fehlen, so verzweifele nicht, sondern installiere diese und rufe Dein Qt-Creator-Projekt danach erneut auf, um CsoundQt zu erstellen. 
 
 ### Beispiel: 
-1. Fehlermeldung: "cannot find -lGL"
+Fehlermeldung 1: "cannot find -lGL"
 
 Lösung:
 `    sudo apt-get install mesa-common-dev `
 
-2. Fehlermeldung: "libGL.so not found" 
-Lösung: Ich fand folgende Dateien in einem Verzeichnis namens "mesa" auf meinem Computer:
-/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1
+Fehlermeldung 2: "libGL.so not found"
+ 
+Lösung: Ich fand folgende Dateien in einem Verzeichnis namens "mesa" auf meinem Computer:  
+
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0
 
 
-Ich installierte libGL.so in den selben Ordner. Nun sieht dessen Inhalt so aus:
+Ich installierte libGL.so in den selben Ordner. Nun sieht dessen Inhalt so aus:  
 
-/usr/lib/x86_64-linux-gnu/mesa/libGL.so
-/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1
-/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0
+
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so  
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
+/usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  
+
 
 
 
