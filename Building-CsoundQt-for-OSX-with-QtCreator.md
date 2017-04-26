@@ -1,5 +1,7 @@
 _The main building instructions are in https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md, which should be up to date. Here we offer a step-by-step instruction for the OSX build as of february 2016 (OSX 10.10, Qt 5.5)._
 
+See notes about building PythonQt on OSX 10.12 with Qt 5.7/5.8 below by PythonQt Chapter.
+
 We describe here building with QtCreator, which is most easy. You can also use the commandline tools (see *build-deploy-csoundqt-osx.sh* script in *bin* directory of the source as an example).
 
 #### Basic Version
@@ -24,6 +26,16 @@ in qcs.pro and build again. You should now get a working version of CsoundQt wit
 _NB!  If you build with different settings, always do Rebuild or `make clean` before!_
 
 #### With PythonQt
+
+Note: currently the newest version is PythonQt 3.1. It is possible to build also with Qt 5-7 or 5.8 but it needs some tweaking:
+- insert #include < Python.h> BEFORE other #include lines in following files:  PythonQtClassInfo.cpp,
+PythonQtMethodInfo.cpp. See <https://sourceforge.net/p/pythonqt/discussion/631393/thread/d224d37d/> for discussion
+
+- comment out two last declarations in com_trolltech_qt_core_builtin0.h, line 1275:
+/* WindowOkButtonHint = Qt::WindowOkButtonHint,   WindowCancelButtonHint = Qt::WindowCancelButtonHint */
+
+then you should be able to build
+
 *  Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
 *  Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:  
    `unix:PYTHON_VERSION=2.7`
