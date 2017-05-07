@@ -48,11 +48,11 @@ _NB! There are many project files (with .pro ending) in CsoundQt source folder. 
 
 * It is recommended to build CsoundQt with RTMIDI support - it enables to use CsoundQt internal MIDI module that is more stable, forwards MIDI to Csound and takes care of Midi Learn and associating widgets with MIDI controllers
 
-*dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
+* dowload sources from https://www.music.mcgill.ca/~gary/rtmidi/index.html#download and unpack to CsoundQt source folder or next to it (then it will be found automatically).
 
 * uncomment the line  ´CONFIG+=rtmidi´  in _qcs.pro_ and rebuild (Build->Rebuild). You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
 
-##Building with PytohnQt
+## Building with PytohnQt
 
 First you need to build PythonQt. Unfortunately this is troublesome on Windows. You need to make many "hacks" to get it build. Some good instructions are here:
 https://sourceforge.net/p/pythonqt/discussion/631393/thread/bc622f3c/
@@ -75,7 +75,7 @@ From Michael Gogin's documentationhttps://github.com/csound/csound/blob/develop/
 >
 >    ´dlltool --input-def python27.def --dllname python27 --output-lib libpython27.a´
 >
->Please note, this must be done every time the version of Python or the version of the MinGW compiler changes.
+> Please note, this must be done every time the version of Python or the version of the MinGW compiler changes.
 
 * Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
 
@@ -134,6 +134,13 @@ CHANGE: (extention from .lib to .dll)
 * Choose Release for build type (if you want to build CsoundQt in debug mode for debugging, use Debug mode also here).
 
 * Build the PythonQt.pro project in QtCreator.
+
+    - building with msys2/mingw62 Qt 5.6.1 PythonQt 3.1 needed to comment out lines  
+//using ::hypot;
+//using ::hypotf;
+//using ::hypotl;
+in cmath.h see <https://sourceforge.net/p/pythonqt/discussion/631392/thread/188d4e7c/>  
+
 
 * If it succeeds, configure CsoundQt to find PythonQT.
 
