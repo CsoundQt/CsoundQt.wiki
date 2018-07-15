@@ -10,7 +10,7 @@ We describe here building with QtCreator, which is most easy. You can also use t
 *   If the Project is displayed as a .haiku-project, close the project and choose among the list of files displayed at the "open project" -dialog the .qcs.project file to open.
 *   Select Build > Build Project. You should now build a basic version of CsoundQt which can be executed after building. If you should experience error-messages about missing components of the system do not despair but install them and relaunch your Qt-creator-Project again to build CsoundQt.
 
-**Example:**  
+**Problems:**  
 1st error message: "cannot find -lGL"
 
 solution: sudo apt-get install mesa-common-dev
@@ -21,7 +21,10 @@ solution: I found following files in a directory named "mesa" at my computer:
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  
 
-I installed "libGL.so" into the same directory. Now its content is listed like this:  
+I installed "libGL.so" into the same directory. Perhaps it is necessary to use the command
+   `sudo ln /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  /usr/lib/x86_64-linux-gnu/mesa/libGL.so` 
+to create libGL.so as link to libGL.so.1.2.0.
+Now its content is listed like this:  
 
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so  
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
