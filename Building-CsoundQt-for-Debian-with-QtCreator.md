@@ -39,10 +39,10 @@ If CsoundQt now executes, make a last step, the final Installation into your sys
 #### With RtMidi
 *   Download the latest version of RtMidi at http://www.music.mcgill.ca/~gary/rtmidi in the same folder as your CsoundQt sources folder is.
 *   According to your version of RtMidi you might need to add your version number to the relevant line in "config.pri" , for instance:  
-  `DEFAULT_RTMIDI_DIRNAME="rtmidi-2.1.1"`
-*   Now uncomment the line  
+  `DEFAULT_RTMIDI_DIRNAME="rtmidi-3.0.0"`
+*   Now add the build step (Projects > Build Steps > Additional arguments) 
   `CONFIG+=rtmidi`  
-in qcs.pro and build again. You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
+(or uncommend the line in qcs.pro) and build again. You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
 
 #### With PythonQt
 *  Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
