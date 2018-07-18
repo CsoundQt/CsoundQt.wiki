@@ -1,4 +1,4 @@
-_The main building instructions are in https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md, which should be up to date. Here we offer a step-by-step instruction for the Debian build as of february 2016 (Debian 8.1, Qt 5.5)._
+_The main building instructions are in https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md, which should be up to date. Here we offer a step-by-step instruction for the Debian build as of february 2016 (Debian 8.1, Qt 5.5), with some additions on building on Xubuntu on july 2018 (Qt 5.10)._
 
 We describe here building with QtCreator, which is most easy. You can also use the commandline tools (see the nightly_build.py script as an example).
 
@@ -42,12 +42,12 @@ If CsoundQt now executes, make a last step, the final Installation into your sys
   `DEFAULT_RTMIDI_DIRNAME="rtmidi-3.0.0"`
 *   Now add the build step (Projects > Build Steps > Additional arguments) 
   `CONFIG+=rtmidi`  
-(or uncommend the line in qcs.pro) and build again. You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
+(or uncommend the line in qcs.pro) and rebuild. You should now get a working version of CsoundQt with RtMidi support (to check, go to Configure > Realtime MIDI, and see if you can select one of the input devices you have connected).
 
 #### With PythonQt
 *  Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
 *  Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:  
-   `unix:PYTHON_VERSION=2.7`
+   `unix:PYTHON_VERSION=2.7` NOTE: This is obviously no longer necessary for PythonQt 3.2.
 *  Again, disable Shadow Build and adjust the variables to your configuration.
 *  Build the PythonQt.pro project in QtCreator. 
 *  Add these libs to your PATH, for instance:   
@@ -55,7 +55,8 @@ If CsoundQt now executes, make a last step, the final Installation into your sys
    `sudo nano libc.conf`  
    Add here your path to the libs, for instance /home/jh/src/PythonQt3.0/lib, then run  
    `sudo ldconfig`  
-*  Now uncomment the line  
+*  Now add the build step
   `CONFIG+=pythonqt`  
-in qcs.pro and build CsoundQt. You should now get a working version of CsoundQt with PythonQt support called CsoundQt-d-py-cs6 (to check, see if the Python Scratchpad is there when you launch CsoundQt).
+(or uncomment this line in qcs.pro) and build CsoundQt. You may have to add in qcs-unix > qcs-unix.pro your PythonQt version as PYTHONQT_VARIANTS (e.g. "PythonQt3.2").
+You should now get a working version of CsoundQt with PythonQt support called CsoundQt-d-py-cs6 (to check, see if the Python Scratchpad is there when you launch CsoundQt).
 *  You may have to set the Python Script directory in Configure > Environment to the src/Scripts dir of your CsoundQt sources. 
