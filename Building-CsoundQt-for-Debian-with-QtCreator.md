@@ -60,3 +60,26 @@ If CsoundQt now executes, make a last step, the final Installation into your sys
 (or uncomment this line in qcs.pro) and build CsoundQt. You may have to add in qcs-unix > qcs-unix.pro your PythonQt version as PYTHONQT_VARIANTS (e.g. "PythonQt3.2").
 You should now get a working version of CsoundQt with PythonQt support called CsoundQt-d-py-cs6 (to check, see if the Python Scratchpad is there when you launch CsoundQt).
 *  You may have to set the Python Script directory in Configure > Environment to the src/Scripts dir of your CsoundQt sources. 
+
+#### With HTML5 support
+*   Add the build step
+  `CONFIG+=html_webengine`  
+to Projects > Build Settings > Build Steps > Additional arguments. Then choose Build > Rebuild project "qcs".
+In CsoundQt's "bin" folder, you should now find a shared library called "CsoundQt-...-html-cs6".
+
+#### Starting CsoundQt and basic settings
+*   Open a Terminal. Type the path to the CsoundQt shared library, for instance
+  `/home/me/src/CsoundQt-d-py-html-cs6-debug`
+and press the Return key. CsoundQt should now launch.
+*   To get the current Csound Manual, go to https://github.com/csound/csound/releases, download the manual_html.zip, unpack it and put it anywhere on your computer. In CsoundQt's Configuration > Environment, klick on the "..." button in the "Html Doc Directory" line. Select the Csound Manual on your computer, close the panel and restart CsoundQt. You should now see the Manual integrated in CsoundQT if you choose Help > Csound Manual.
+*   Go to Configure > Run. Klick on "Buffer Size (-b)" and set the value to 256. Then klick on "HW Buffer Size (-B) and set the value to 1024. In the field "File (offline render)" check "Use CsoundQt options" and "Ask for Filename every time".
+
+#### Using Jack
+On Linux, Jack (www.jackaudio.org) is the preferred audio kit, in particular for multi channel usage. Jack is already installed when you install Csound via the command "apt-get build-dep csound". Here we describe how to install QJackCtl and how to set CsoundQt to work with Jack.
+*   Open a terminal and type
+  `sudo apt-get install qjackctl`
+After pressing Return, the QJackCtl GUI will be installed and can be started via your Application menu.
+Click on "Setup" and type "internal" instead of "(default)" for the Preset Name. Set "Frames/Period" to 512.
+Then click on "Start". If you get an error message, try to follow the instructions. 
+*   After having started Jack, launch CsoundQt and go to Configure > Run. Choose Jack as "RT Audio Module". Then type "adc:system:capture_" (instead of "adc") in the field for Input device (-i), and "dac:system:playback_" (instead of "dac") in the field for Output device (-o). Click "OK" and run any .csd file: Jack should now handle your audio.
+*   For any new soundcard, just go to the QJackCtl setup, add a new name and select (under "Advanced") the output and input device. The CsoundQt settings do not change at all.
