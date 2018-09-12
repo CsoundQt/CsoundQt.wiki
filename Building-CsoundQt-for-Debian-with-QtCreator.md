@@ -15,14 +15,14 @@ We describe here building with QtCreator, which is most easy. You can also use t
 
 solution: sudo apt-get install mesa-common-dev
 
-2nd error message: "libGL.so not found" 
+2nd error message: "libGL.so not found" or "-lGL not found"
 
 solution: I found following files in a directory named "mesa" at my computer:  
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  
 
 I installed "libGL.so" into the same directory. Perhaps it is necessary to use the command
-   `sudo ln /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  /usr/lib/x86_64-linux-gnu/mesa/libGL.so` 
+   `sudo ln -s /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  /usr/lib/x86_64-linux-gnu/mesa/libGL.so` 
 to create libGL.so as link to libGL.so.1.2.0.
 Now its content is listed like this:  
 
@@ -30,6 +30,8 @@ Now its content is listed like this:
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1  
 /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  
 
+If the linking error persists, create a link in the /usr/lib/x86_64-linux-gnu directory:
+   `sudo ln -s /usr/lib/x86_64-linux-gnu/mesa/libGL.so.1.2.0  /usr/lib/x86_64-linux-gnu/libGL.so` 
 
 Building of  CsoundQt  is finished if you see a green bar.
 If CsoundQt now executes, make a last step, the final Installation into your system: Cd in Terminal to the „bin“ folder, in which CsoundQt has been built. There should be a makefile-document in this folder.  Type in Terminal the command `sudo make install` and hit "Return". Done!
@@ -38,7 +40,7 @@ If CsoundQt now executes, make a last step, the final Installation into your sys
 
 #### With RtMidi
 *   Download the latest version of RtMidi at http://www.music.mcgill.ca/~gary/rtmidi in the same folder as your CsoundQt sources folder is.
-*   According to your version of RtMidi you might need to add your version number to the relevant line in "config.pri" , for instance:  
+*   According to your version of RtMidi you might need to add your version number to the relevant line in qcs(develop) > qcs-unix > config > config.pri , for instance:  
   `DEFAULT_RTMIDI_DIRNAME="rtmidi-3.0.0"`
 *   Now add the build step (Projects > Build Steps > Additional arguments) 
   `CONFIG+=rtmidi`  
