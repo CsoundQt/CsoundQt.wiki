@@ -52,6 +52,11 @@ If CsoundQt now executes, make a last step, the final Installation into your sys
    `unix:PYTHON_VERSION=2.7` NOTE: This is obviously no longer necessary for PythonQt 3.2.
 *  Again, disable Shadow Build and adjust the variables to your configuration.
 *  Build the PythonQt.pro project in QtCreator. 
+*  Add these libs to your PATH, for instance:   
+   `cd /etc/ld.so.conf.d/`  
+   `sudo nano libc.conf`  
+   Add here your path to the libs, for instance /home/jh/src/PythonQt3.2/lib, then run  
+   `sudo ldconfig`  
 *  Now add the build step
   `CONFIG+=pythonqt`  and rebuild CsoundQt.
 You should now get a working version of CsoundQt with PythonQt support called CsoundQt-d-py-cs6 (to check, see if the Python Scratchpad is there when you launch CsoundQt).
