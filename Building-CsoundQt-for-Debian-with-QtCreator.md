@@ -1,4 +1,4 @@
-_The main building instructions are in https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md, which should be up to date. Here we offer a step-by-step instruction for the Debian build as of february 2016 (Debian 8.1, Qt 5.5), with some additions on building on Xubuntu on july 2018 (Qt 5.10)._
+_The main building instructions are in https://github.com/CsoundQt/CsoundQt/blob/master/BUILDING.md, which should be up to date. Here we offer a step-by-step instruction for the Debian build as of february 2016 (Debian 8.1, Qt 5.5), with some additions on building on Xubuntu on july 2018 (Qt 5.10) and Debian 10 november 2019 (Qt 5.12).
 
 We describe here building with QtCreator, which is most easy. You can also use the commandline tools (see the nightly_build.py script as an example).
 
@@ -52,14 +52,8 @@ If CsoundQt now executes, make a last step, the final Installation into your sys
    `unix:PYTHON_VERSION=2.7` NOTE: This is obviously no longer necessary for PythonQt 3.2.
 *  Again, disable Shadow Build and adjust the variables to your configuration.
 *  Build the PythonQt.pro project in QtCreator. 
-*  Add these libs to your PATH, for instance:   
-   `cd /etc/ld.so.conf.d/`  
-   `sudo nano libc.conf`  
-   Add here your path to the libs, for instance /home/jh/src/PythonQt3.0/lib, then run  
-   `sudo ldconfig`  
 *  Now add the build step
-  `CONFIG+=pythonqt`  
-(or uncomment this line in qcs.pro) and build CsoundQt. You may have to add in qcs-unix > qcs-unix.pro your PythonQt version as PYTHONQT_VARIANTS (e.g. "PythonQt3.2").
+  `CONFIG+=pythonqt`  and rebuild CsoundQt.
 You should now get a working version of CsoundQt with PythonQt support called CsoundQt-d-py-cs6 (to check, see if the Python Scratchpad is there when you launch CsoundQt).
 *  You may have to set the Python Script directory in Configure > Environment to the src/Scripts dir of your CsoundQt sources. 
 
