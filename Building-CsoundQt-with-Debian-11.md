@@ -13,14 +13,14 @@
 *    Open the file "qcs.pro" in the csoundqt folder.  
 *    Disable "Shadow Build" in Projects > Build Settings > General and set up the settings to your environment.  
 *    Choose "Release" instead of "Debug" unless you want to develop CsoundQt.  
-*    Add the build steps (Projects > Build Steps > Additional arguments) `CONFIG+=rtmidi CONFIG+=html_webengine`.  
+*    Add the qmake arguments (Projects > Build Steps > qmake > Additional arguments) `CONFIG+=rtmidi CONFIG+=html_webengine`.  
 *    Select Build > Build Project. It will appear in csoundqt/bin as *CsoundQt-d-html-cs6* and can be executed in the Terminal.
 
 5. Add a Launcher
-*    Open the CsoundQt .desktop file in the csoundqt directory.
-*    Add the path to your executable in the `Exec=` line, for instance
+*    Open the CsoundQt .desktop file in the csoundqt directory.  
+*    Add the path to your executable in the `Exec=` line, for instance  
      `Exec=/home/me/src/csoundqt/bin/CsoundQt-d-html-cs6` 
-*    To add it to the Applications menu, run
+*    To add it to the Applications menu, run  
      `sudo cp csoundqt.desktop /usr/share/applications`
 
 6. Add PythonQt support (with Python3)
@@ -30,3 +30,5 @@
 *    Open the PythonQt.pro project in QtCreator.
 *    Again, disable Shadow Build and adjust the variables to your configuration.
 *    Build the PythonQt.pro project (Ctrl+B).
+*    Go back to CsoundQt (qcs.pro) and add the argument `CONFIG+=pythonqt` to the qmake Build Step.
+*    Rebuild CsoundQt.
