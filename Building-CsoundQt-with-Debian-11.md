@@ -15,9 +15,9 @@
 
 ### 4. Build CsoundQt with RtMidi and HTML5 support
 *    Launch QtCreator.  
-*    Open the file "qcs.pro" in the csoundqt folder.  
-*    Disable "Shadow Build" in Projects > Build Settings > General and set up the settings to your environment.  
-*    Choose "Release" instead of "Debug" unless you want to develop CsoundQt.  
+*    File > Open file or project ... and select the "qcs.pro" in your csoundqt folder.  
+*    Disable "Shadow Build" in Projects > Build Settings > General and adjust the settings to your environment.  
+*    Choose "Release" instead of "Debug".  
 *    Add the qmake arguments (Projects > Build Steps > qmake > Additional arguments)  
      `CONFIG+=rtmidi CONFIG+=html_webengine`.  
 *    Select Build > Build Project. It will appear in csoundqt/bin as *CsoundQt-d-html-cs6* and can be executed in the Terminal.
@@ -26,6 +26,8 @@
 *    Open the CsoundQt .desktop file in the csoundqt directory.  
 *    Add the path to your executable in the `Exec=` line, for instance  
      `Exec=/home/me/src/csoundqt/bin/CsoundQt-d-html-cs6` 
+*    Add the path to the icon, for instance
+     `Icon=/home/me/src/csoundqt/images/qtcs.png`
 *    To add it to the Applications menu, run  
      `sudo cp csoundqt.desktop /usr/share/applications`
 
