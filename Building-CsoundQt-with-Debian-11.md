@@ -1,6 +1,10 @@
 1. Install dependencies: `sudo apt-get install libxkbcommon-x11-0 mesa-common-dev librtmidi-dev`
 
-2. Get CsoundQt sources: `git clone https://github.com/CsoundQt/CsoundQt.git csoundqt` 
+2. Get CsoundQt sources:  
+*    `cd ~`  
+*    `mkdir src`  
+*    `cd src`
+*    `git clone https://github.com/CsoundQt/CsoundQt.git csoundqt` 
 
 3. Get QtCreator:
 *    Go to https://www.qt.io/download-open-source and click on the Download button. Save the qt-unified-linux-x64-3.2.3-online.run anywhere.
@@ -33,7 +37,8 @@
 *    `cd /etc/ld.so.conf.d/` 
 *    `sudo nano libc.conf`
 *    Add the path to the PythonQt libs, e.g.  
-     `/home/me/src/pythonqt/lib/`
+     `/home/me/src/pythonqt/lib/`  
+     at the end of this file.
 *    `sudo ldconfig`  
 *    Go back to CsoundQt (qcs.pro) and add the argument `PYTHONQT_SRC_DIR=...`  
      (for instance= `PYTHONQT_SRC_DIR=/home/me/src/pythonqt`)  
