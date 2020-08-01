@@ -34,12 +34,8 @@
 *    Open the PythonQt.pro project in QtCreator.
 *    Again, disable Shadow Build and adjust the variables to your configuration. (Build as release, not debug.)
 *    Build the PythonQt.pro project (Ctrl+B).
-*    `cd /etc/ld.so.conf.d/` 
-*    `sudo nano libc.conf`
-*    Add the path to the PythonQt libs, e.g.  
-     `/home/me/src/pythonqt/lib/`  
-     at the end of this file.
-*    `sudo ldconfig`  
+*    `cd ~/src/pythonqt` 
+*    `sudo make install`
 *    Go back to CsoundQt (qcs.pro) and add the argument `PYTHONQT_SRC_DIR=...`  
      (for instance= `PYTHONQT_SRC_DIR=/home/me/src/pythonqt`)  
      to the qmake Build Step.
