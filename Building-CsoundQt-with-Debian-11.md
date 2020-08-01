@@ -32,7 +32,7 @@
 *    Change line 8 in pythonqt/build/python.prf to the Python version of your system, e.g.
      `unix:PYTHON_VERSION=3.8`
 *    Open the PythonQt.pro project in QtCreator.
-*    Again, disable Shadow Build and adjust the variables to your configuration.
+*    Again, disable Shadow Build and adjust the variables to your configuration. (Build as release, not debug.)
 *    Build the PythonQt.pro project (Ctrl+B).
 *    `cd /etc/ld.so.conf.d/` 
 *    `sudo nano libc.conf`
