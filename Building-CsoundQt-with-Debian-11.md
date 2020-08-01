@@ -1,18 +1,32 @@
-0. `sudo apt-get install libxkbcommon-x11-0 mesa-common-dev librtmidi-dev`
+1. Install dependencies: `sudo apt-get install libxkbcommon-x11-0 mesa-common-dev librtmidi-dev`
 
-1. `git clone https://github.com/CsoundQt/CsoundQt.git csoundqt` 
+2. Get CsoundQt sources: `git clone https://github.com/CsoundQt/CsoundQt.git csoundqt` 
 
-2. Go to https://www.qt.io/download-open-source and click on the Download button. Save the qt-unified-linux-x64-3.2.3-online.run anywhere.
+3. Get QtCreator:
+*    Go to https://www.qt.io/download-open-source and click on the Download button. Save the qt-unified-linux-x64-3.2.3-online.run anywhere.
+*    `cd` to this directory 
+*    `chmod u+x qt-unified-linux-x64-3.2.3-online.run` to make the installer executable.
+*    `./qt-unified-linux-x64-3.2.3-online.run`. Follow the installer. Select a Qt version on the "Select Components" page. 
 
-3. `cd` to this directory 
+4. Build CsoundQt with RtMidi and HTML5 support
+*    Launch QtCreator.  
+*    Open the file "qcs.pro" in the csoundqt folder.  
+*    Disable "Shadow Build" in Projects > Build Settings > General and set up the settings to your environment.  
+*    Choose "Release" instead of "Debug" unless you want to develop CsoundQt.  
+*    Add the build steps (Projects > Build Steps > Additional arguments) `CONFIG+=rtmidi CONFIG+=html_webengine`.  
+*    Select Build > Build Project. It will appear in csoundqt/bin as *CsoundQt-d-html-cs6* and can be executed in the Terminal.
 
-4. `chmod u+x qt-unified-linux-x64-3.2.3-online.run` to make the installer executable.
+5. Add a Launcher
+*    Open the CsoundQt .desktop file in the csoundqt directory.
+*    Add the path to your executable in the `Exec=` line, for instance
+     `Exec=/home/me/src/csoundqt/bin/CsoundQt-d-html-cs6` 
+*    To add it to the Applications menu, run
+     `sudo cp csoundqt.desktop /usr/share/applications`
 
-5. `./qt-unified-linux-x64-3.2.3-online.run`. Follow the installer. Select a Qt version on the "Select Components" page. 
-
-6. Launch QtCreator.  
-   Open the file "qcs.pro" in the csoundqt folder.  
-   Disable "Shadow Build" in Projects > Build Settings > General and set up the settings to your environment.  
-   Choose "Release" instead of "Debug" unless you want to develop CsoundQt.  
-   Add the build step (Projects > Build Steps > Additional arguments) `CONFIG+=rtmidi`.
-   Select Build > Build Project. It will appear in csoundqt/bin as *CsoundQt-d-cs6* and can be executed in the Terminal.
+6. Add PythonQt support (with Python3)
+*    `git clone https://github.com/MeVisLab/pythonqt.git`
+*    Change line 8 in pythonqt/build/python.prf to the Python version of your system, e.g.
+     `unix:PYTHON_VERSION=3.8`
+*    Open the PythonQt.pro project in QtCreator.
+*    Again, disable Shadow Build and adjust the variables to your configuration.
+*    Build the PythonQt.pro project (Ctrl+B).
