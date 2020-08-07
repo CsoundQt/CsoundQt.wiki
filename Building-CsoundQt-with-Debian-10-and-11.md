@@ -1,5 +1,5 @@
 ### 1. Install dependencies
-   `sudo apt-get install libxkbcommon-x11-0 mesa-common-dev libglvnd-dev librtmidi-dev`
+   `sudo apt-get install libxkbcommon-x11-0 mesa-common-dev libglvnd-dev librtmidi-dev python3-dev`
 
 ### 2. Get CsoundQt sources
 *    `cd ~`  
