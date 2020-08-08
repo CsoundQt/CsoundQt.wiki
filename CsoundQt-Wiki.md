@@ -1,4 +1,4 @@
-CsoundQt is a Front End or IDE for Csound.
+CsoundQt is a Front End or IDE for Csound.  
 Website: <http://csoundqt.github.io/>
 
 Installation and Building
@@ -6,7 +6,7 @@ Installation and Building
 
 CsoundQt was part of the Csound installer until Csound 6.14 (2020). Since Csound 6.15, it must be installed seperately.
 
-Releases for Windows and MacOS: <https://github.com/CsoundQt/CsoundQt/releases>
+Releases for the different platforms: <https://github.com/CsoundQt/CsoundQt/releases>
 
 For Linux, there are binaries in most of the package managers.
 
