@@ -8,7 +8,7 @@
 *    `git clone https://github.com/CsoundQt/CsoundQt.git csoundqt` 
 
 ### 3. Get QtCreator
-*    Go to https://www.qt.io/download-open-source and click on the Download button. Save the qt-unified-linux-x64-3.2.3-online.run anywhere.
+*    Go to https://www.qt.io/download-open-source and click on the Download button. Save the qt-unified-linux-x64-X.X.X-online.run anywhere.
 *    `cd` to this directory 
 *    `chmod u+x qt-unified-linux-x64-X.X.X-online.run` to make the installer executable.
 *    `./qt-unified-linux-x64-X.X.X-online.run`. Follow the installer. Select a Qt version on the "Select Components" page. 
