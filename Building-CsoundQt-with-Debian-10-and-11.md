@@ -11,7 +11,7 @@
 *    Go to https://www.qt.io/download-open-source and click on the Download button. Save the qt-unified-linux-x64-X.X.X-online.run anywhere.
 *    `cd` to this directory 
 *    `chmod u+x qt-unified-linux-x64-X.X.X-online.run` to make the installer executable.
-*    `./qt-unified-linux-x64-X.X.X-online.run`. Follow the installer. Select a Qt version on the "Select Components" page. 
+*    `./qt-unified-linux-x64-X.X.X-online.run`. Follow the installer. Select a Qt version on the "Select Components" page. Make sure you select the Qt WebEngine if you want to build with html5 support.
 
 ### 4. Build CsoundQt with RtMidi and HTML5 support
 *    Launch QtCreator.  
