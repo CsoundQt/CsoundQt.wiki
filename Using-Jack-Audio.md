@@ -1,6 +1,6 @@
 ## Jack Settings
 1. Something like this in the general Jack setup:  
-![images/jack_setup_1.png]  
+![](images/Jack_setup_1.png)  
 2. Select your audio device in "Advanced":  
 ![images/jack_setup_2.png]  
 
