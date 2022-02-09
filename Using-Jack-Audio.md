@@ -1,6 +1,6 @@
 ## Before Start...
 1. Please make sure that the Jack-driver for Csound is installed. This will be likely the case, if Jack was installed prior to the installation of  Csound.
-2. You may verify the presence of Csound's Jack-support by checking, if the jack-plugin in the plugins-folder is present. It should be at /usr/local/lib/csound/plugins64-6.0/.
+2. You may verify the presence of Csound's Jack-support by checking, if the jack-plugin named "librtjack.so" in the plugins-folder is present. It should be at /usr/local/lib/csound/plugins64-6.0/.
 3. Another sign for Jack support is that Jack is available in the Configure>Run>Realtime Audio Module drop-down menue for the driver in CsoundQt.
 4. If Jack support in Csound is missing, a fresh install/clone of Csound will help, when Jack 1 or Jack 2 is present.
 
