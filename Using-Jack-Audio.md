@@ -5,7 +5,8 @@
 4. If Jack support in Csound is missing, a fresh install/clone of Csound will help, when Jack 1 or Jack 2 is present.
 
 ## Jack Settings
-A concenient way to interact with Jack is to install JackQtl. Some people warmly recommend to use Cadence instead, which is available here: https://kx.studio/Applications:Cadence
+A concenient way to interact with Jack is to install JackQtl. Some people warmly recommend to use Cadence instead, which is available here: https://kx.studio/Applications:Cadence .
+
 This is an example using JackQtl:
 1. Something like this in the general Jack setup:  
 ![](images/Jack_setup_1.png)  
