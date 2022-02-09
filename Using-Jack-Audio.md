@@ -2,9 +2,10 @@
 1. Please make sure that the Jack-driver for Csound is installed. This will be likely the case, if Jack was installed prior to the installation of  Csound.
 2. You may verify the presence of Csound's Jack-support by checking, if the jack-plugin in the plugins-folder is present. It should be at /usr/local/lib/csound/plugins64-6.0/.
 3. Another sign for Jack support is that Jack is available in the Configure>Run>Realtime Audio Module drop-down menue for the driver in CsoundQt.
-4. If Jack support in Csound is missing, a fresh install/clone will help.
+4. If Jack support in Csound is missing, a fresh install/clone of Csound will help, after Jack 1 or Jack 2 is installed.
 
 ## Jack Settings
+A concenient way to interact with Jack is to install JackQtl. Some people warmly recommend to use Cadence instead, which is available here: https://kx.studio/Applications:Cadence
 1. Something like this in the general Jack setup:  
 ![](images/Jack_setup_1.png)  
 2. Select your audio device in "Advanced":  
@@ -19,3 +20,8 @@ Here, Jack has 256 sample frames times 4 periods for one buffer, so 1024 samples
 
 ## Csound Header Block Settings
 1. Please make sure that ksmps is set to a value that is equivalent to a power of 2. E.g. values of 16 or 32 will work, 10 won't.
+
+## On Run
+1. To get Rt-output you will have to start Jack first from JackQtl or Cadence.
+2. If Jack is running, start Csound
+3. Press "Run" at CsoundQt to start Rt-performance.
