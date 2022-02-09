@@ -18,4 +18,4 @@ Here, Jack has 256 sample frames times 4 periods for one buffer, so 1024 samples
 ![](images/Jack_CsoundQt_configuration2.png)  
 
 ## Csound Header Block Settings
-Please make sure that ksmps is set to a value that is equivalent to a power of 2. E.g. values of 16 or 32 will work, 10 won't.
+1. Please make sure that ksmps is set to a value that is equivalent to a power of 2. E.g. values of 16 or 32 will work, 10 won't.
