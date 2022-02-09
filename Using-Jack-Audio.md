@@ -1,4 +1,4 @@
-## Before start...
+## Before Start...
 1. Please make sure that the jack-driver for Csound is installed. This will be the case, if Jack was installed prior to Csound.
 2. You may verify the presence of Csound's Jack-support by checking, if the jack-plugin in the plugins-folder is present.
 3. Anothe sign for Jack support is that Jack is available in the Configure>Run>Realtime drop-down menue for the driver in CsoundQt.
@@ -17,5 +17,5 @@
 Here, Jack has 256 sample frames times 4 periods for one buffer, so 1024 samples:  
 ![](images/Jack_CsoundQt_configuration2.png)  
 
-## Csound Header Block settings
+## Csound Header Block Settings
 Please make sure that ksmps is set to a value that is equivalent to a power of 2. E.g. values of 16 or 32 will work, 10 won't.
