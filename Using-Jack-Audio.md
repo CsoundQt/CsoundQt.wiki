@@ -23,5 +23,5 @@ Here, Jack has 256 sample frames times 4 periods for one buffer, so 1024 samples
 
 ## On Run
 1. To get Rt-output you will have to start Jack first from JackQtl or Cadence.
-2. If Jack is running, start Csound
-3. Press "Run" at CsoundQt to start Rt-performance.
+2. If Jack is running, do start Csound.
+3. Press the "Run"-button at CsoundQt to start Rt-performance.
