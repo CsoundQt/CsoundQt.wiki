@@ -3,6 +3,7 @@
 2. You may verify the presence of Csound's Jack-support by checking, if the jack-plugin named "librtjack.so" in the plugins-folder is present. It should be at /usr/local/lib/csound/plugins64-6.0/.
 3. Another sign for Jack support is that Jack is available in the Configure>Run>Realtime Audio Module drop-down menue for the driver in CsoundQt.
 4. If Jack support in Csound is missing, a fresh install/clone of Csound will help, given that Jack 1 or Jack 2 is already present.
+5. If you build Csound on your own, make sure that you have `USE_JACK:BOOL=ON` in your Cmake configuration (CMakeCache.txt).
 
 ## Jack Settings
 A concenient way to interact with Jack is to install JackQtl. Some people warmly recommend to use Cadence instead, which is available here: https://kx.studio/Applications:Cadence
