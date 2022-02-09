@@ -6,6 +6,7 @@
 
 ## Jack Settings
 A concenient way to interact with Jack is to install JackQtl. Some people warmly recommend to use Cadence instead, which is available here: https://kx.studio/Applications:Cadence
+This is an example using JackQtl:
 1. Something like this in the general Jack setup:  
 ![](images/Jack_setup_1.png)  
 2. Select your audio device in "Advanced":  
