@@ -6,9 +6,11 @@
 5. If you build Csound on your own, make sure that you have `USE_JACK:BOOL=ON` in your Cmake configuration (CMakeCache.txt).
 
 ## Jack Settings
-A concenient way to interact with Jack is to install JackQtl. Some people warmly recommend to use Cadence instead, which is available here: https://kx.studio/Applications:Cadence
+A comprehensive wiki on Jack can be found here: https://github.com/jackaudio/jackaudio.github.com/wiki
 
-This is an example using JackQtl:
+A concenient way to interact with Jack is to install JackCtl. Some people warmly recommend to use Cadence instead, which is available here: https://kx.studio/Applications:Cadence
+
+This is an example using JackCtl:
 1. Something like this in the general Jack setup:  
 ![](images/Jack_setup_1.png)  
 2. Select your audio device in "Advanced":  
@@ -25,6 +27,6 @@ Here, Jack has 256 sample frames times 4 periods for one buffer, so 1024 samples
 1. Please make sure that ksmps is set to a value that is equivalent to a power of 2. E.g. values of 16 or 32 will work, 10 won't.
 
 ## On Run
-1. To get Rt-output you will have to start Jack first from JackQtl or Cadence.
+1. To get Rt-output you will have to start Jack first from JackCtl or Cadence.
 2. If Jack is running, do start Csound.
 3. Press the "Run"-button at CsoundQt to start Rt-performance.
