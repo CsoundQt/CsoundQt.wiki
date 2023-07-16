@@ -1,5 +1,5 @@
 ### 1. Install dependencies
-   `sudo apt install libglvnd-dev librtmidi-dev
+   `sudo apt install libglvnd-dev librtmidi-dev`
 
 ### 2. Get CsoundQt sources
 *    `cd ~`  
