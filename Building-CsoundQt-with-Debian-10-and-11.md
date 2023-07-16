@@ -1,5 +1,5 @@
 ### 1. Install dependencies
-   `sudo apt-get install libxkbcommon-x11-0 mesa-common-dev libglvnd-dev librtmidi-dev python3-dev`
+   `sudo apt install libglvnd-dev librtmidi-dev
 
 ### 2. Get CsoundQt sources
 *    `cd ~`  
@@ -34,9 +34,16 @@ The script installs also the .desktop file, icons and mime-type associations.
           `sudo cp csoundqt.desktop /usr/share/applications`
 
 ### 5. Optionally add PythonQt support (with Python3)
+*    `sudo apt install python3-dev`
 *    `git clone https://github.com/MeVisLab/pythonqt.git`
-*    Change line 8 in pythonqt/build/python.prf to the Python version of your system, e.g.
-     `unix:PYTHON_VERSION=3.8`
+*    Change line 5-10 in pythonqt/src/python/python.prf to the Python version of your system, e.g.
+     `isEmpty( PYTHON_VERSION ) {
+       PYTHON_VERSION=$$(PYTHON_VERSION)
+     }
+     isEmpty( PYTHON_VERSION ) {
+       PYTHON_VERSION=3.11
+     }`
+     for Python 3.11
 *    Open the PythonQt.pro project in QtCreator.
 *    Again, disable Shadow Build and adjust the variables to your configuration. (Build as release, not debug.)
 *    Build the PythonQt.pro project (Ctrl+B).
@@ -45,5 +52,6 @@ The script installs also the .desktop file, icons and mime-type associations.
 *    Go back to CsoundQt (qcs.pro) and add the argument `PYTHONQT_SRC_DIR=...`  
      (for instance= `PYTHONQT_SRC_DIR=/home/me/src/pythonqt`)  
      to the qmake Build Step.
-*    Add the argument `CONFIG+=pythonqt` to the qmake Build Step.
+*    Also add the argument `CONFIG+=pythonqt` to the qmake Build Step.
 *    Rebuild CsoundQt.
+*    The CsoundQt executable with integrated PythonQt support should be found in csoundqt/bin as *CsoundQt-d-py-html-cs6*.
