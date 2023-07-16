@@ -37,12 +37,13 @@ The script installs also the .desktop file, icons and mime-type associations.
 *    `sudo apt install python3-dev`
 *    `git clone https://github.com/MeVisLab/pythonqt.git`
 *    Change line 5-10 in pythonqt/src/python/python.prf to the Python version of your system, e.g.
-     `isEmpty( PYTHON_VERSION ) {
-       PYTHON_VERSION=$$(PYTHON_VERSION)
-     }
-     isEmpty( PYTHON_VERSION ) {
-       PYTHON_VERSION=3.11
-     }`
+     > isEmpty( PYTHON_VERSION ) {  
+     >  PYTHON_VERSION=$$(PYTHON_VERSION)  
+     > }  
+     > isEmpty( PYTHON_VERSION ) {  
+     >   PYTHON_VERSION=3.11  
+     > }  
+
      for Python 3.11
 *    Open the PythonQt.pro project in QtCreator.
 *    Again, disable Shadow Build and adjust the variables to your configuration. (Build as release, not debug.)
