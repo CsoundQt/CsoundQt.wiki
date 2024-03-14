@@ -36,7 +36,7 @@ PythonQtMethodInfo.cpp. See <https://sourceforge.net/p/pythonqt/discussion/63139
 
 then you should be able to build
 
-*  Download the latest version of PythonQt from https://sourceforge.net/projects/pythonqt/files/pythonqt and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
+*  Download the latest version of PythonQt from https://github.com/MeVisLab/pythonqt/releases and unpack it to the same folder where already your CsoundQt and RtMidi source folders are.
 *  Edit the file build/python.prf in the PythonQt source directory (in QtCreator project tree src->python->python.prf). Change it to the python version you have, for instance:  
    `unix:PYTHON_VERSION=2.7`
 *  Disable shadow build in QtCreator -> Projects. Choose “Release” as build kit.
